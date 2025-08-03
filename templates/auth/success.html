@@ -1,0 +1,195 @@
+{% load static %}
+{% include 'base_template_02.html' %}
+
+{% block head %}
+    <title>Home Page</title>
+    <!-- Table Style -->
+    <link rel="stylesheet" type="text/css" href="{% static 'styles/table_style.css' %}">
+{% endblock head %}
+
+{% block content %}
+<style>
+.main_container, .title{
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: auto;
+    justify-content: center;
+    align-items: center;
+}
+.main_container{
+    min-height: 300px;
+    align-items: flex-start;
+}
+.sub_main_container{
+    position: relative;
+    display:flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    justify-content: center;
+    align-items: center;
+}
+.model_container{
+    position: relative;
+    display:flex;
+    flex-direction: row;
+    width: 100%;
+    height: auto;
+    justify-content: center;
+    align-items: center;
+}
+.title_model, .icon_model{
+    position: relative;
+    display: flex;
+    width: 60%;
+    height: auto;
+    min-height: 100px;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 2px solid #c71818;
+}
+.icon_model{
+ width: 20%;
+}
+label#label_model_id{
+    color: #c71818;
+}
+h2{
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #000000;
+    padding: 30px 0;
+}
+</style>
+
+<div class="title">
+    <h2>Historic from this user: ORM (Object-relational mapping)</h2>
+</div>
+<div class="main_container">
+    <div class="sub_main_container">
+        <div class="model_container">
+            <div class="icon_model">
+            </div>
+            <div class="title_model">
+                <label id="label_model_id"> Question Model </label>
+            </div>
+            <div class="icon_model">
+            </div>
+        </div>
+        <table class="fl-table">
+            <thead>
+                <tr>
+                    <th>id</th>
+                    <th>title</th>
+                    <th>status</th>
+                    <th>created_by</th>
+                    <th>designation</th>
+                    <th>start_date</th>
+                    <th>end_date</th>
+                    <th>create_at</th>
+                    <th>updated_at</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for question in questions %} <!-- context['questions'] = Question_Model.objects.filter(created_by__id=id) -->
+                <tr class="row_styles">
+                    <td>{{question.id}}</td>
+                    <td>{{question.title}}</td>
+                    <td>{{question.status }}</td>
+                    <td>{{question.created_by }}</td>
+                    <td>{{question.created_by.profile.designation }}</td>
+                    <td>{{question.start_date }}</td>
+                    <td>{{question.end_date }}</td>
+                    <td>{{question.create_at }}</td>
+                    <td>{{question.updated_at }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<div class="main_container">
+    <div class="sub_main_container">
+        <div class="model_container">
+            <div class="icon_model">
+            </div>
+            <div class="title_model">
+                <label id="label_model_id"> Choice Model </label>
+            </div>
+            <div class="icon_model">
+            </div>
+        </div>
+        <table class="fl-table">
+            <thead>
+                <tr>
+                    <th>id</th>
+                    <th>Question</th>
+                    <th>Text</th>
+                    <th>Created_at</th>
+                    <th>Updated_at</th>
+                </tr>
+            </thead>                        <!-- return HttpResponseRedirect(reverse('success_name',  args=[request.user.id])) -->
+            <tbody>                         <!-- def success_function(request, id): -->
+                {% for question in questions %}   <!-- context['questions'] = Question_Model.objects.filter(created_by__id=id) -->
+                    {% for choice in question.choices %}        <!-- @property -->
+                    <tr class="row_styles">                     <!-- def choices(self):   -->
+                        <td>{{choice.id}}</td>                  <!--    return self.choice_model_set.all() -->
+                        <td>{{choice.question}}</td>
+                        <td>{{choice.text}}</td>         <!-- Here you get all the choices (ChoiceModel) -->
+                        <td>{{choice.create_at}}</td>    <!-- that are linked with this question (QuestionModel)-->
+                        <td>{{choice.updated_at}}</td>   <!-- this link is made by a ForeignKey in (ChoiceModel) -->
+                                      <!-- question = models.ForeignKey(Question_Model, on_delete=models.CASCADE) -->
+                    </tr>
+                    {% endfor %}
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<div class="main_container">
+    <div class="sub_main_container">
+        <div class="model_container">
+            <div class="icon_model">
+            </div>
+            <div class="title_model">
+                <label id="label_model_id"> Answer Model </label>
+            </div>
+            <div class="icon_model">
+            </div>
+        </div>
+        <table class="fl-table">
+            <thead>
+                <tr>
+                    <th>id</th>
+                    <th>answered_by</th>
+                    <th>designation</th>
+                    <th>created_by</th>
+                    <th>designation</th>
+                    <th>question</th>
+                    <th>choice</th>
+                    <th>Created_at</th>
+                    <th>Updated_at</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for answer in answers %}  <!-- context['answers'] = Answer_Model.objects.filter(answered_by__id = id) -->
+                <tr class="row_styles">
+                    <td>{{answer.id}}</td>
+                    <td>{{answer.answered_by.username}}</td>
+                    <td>{{answer.answered_by.profile.designation}}</td>
+                    <td>{{answer.choice.question.created_by.username}}</td>
+                    <td>{{answer.choice.question.created_by.profile.designation}}</td>
+                    <td>{{answer.choice.question.title}}</td>
+                    <td>{{answer.choice.text}}</td>
+                    <td>{{answer.created_at}}</td>
+                    <td>{{answer.updated_at}}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,211 @@
+{% extends 'base_template_02.html' %}
+
+{% block head %}
+    <title>Choose an answer</title>
+{% endblock head%}
+
+{% block content %}
+
+<style>
+
+.top_01, .top_02{
+display: flex;
+width: 100%;
+justify-content: center;
+align-items: center;
+}
+.top_01{
+    margin-bottom: 20px;
+    margin-top: 20px;
+}
+.field{
+position: relative;
+display: flex;
+width: 100%;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+}
+.radio-container {
+display: flex;
+flex-direction: row;
+justify-content: space-evenly;
+align-items: center;
+width: calc(100% - 130px);
+height: 100px;
+padding: 15px;
+margin-top: 20px;
+{#background: #fff;#}
+background-image: linear-gradient(-196deg, #56e8d7 50%, #ff73a7 50%);
+}
+.radio-container label {
+background: transparent;
+border: 1px solid transparent;
+border-radius: 2px;
+display: inline-block;
+height: 50px;
+line-height: 50px;
+margin: 0;
+padding: 0;
+text-align: center;
+transition: 0.2s all ease-in-out;
+width: auto;
+font-family: 'Bree Serif', serif;
+font-size: 20px;
+}
+.radio-container input[type=radio] {
+display: none;
+}
+.radio-container input[type=radio]:checked + label {
+background: #F7B1AB;
+border: 1px solid rgba(0, 0, 0, 0.1);
+}
+.group_submit{
+display: flex;
+width: 100%;
+justify-content: center;
+align-items: center;
+margin-top: 20px;
+}
+button[type="submit"]{
+background-image: linear-gradient(-196deg, #56e8d7 50%, #ff73a7 50%);
+width: 150px;
+height: 50px;
+margin-right: 10px;
+transition: all 0.2s linear;
+font-family: 'Bree Serif', serif;
+font-size: 15px;
+}
+/* buttons hover Animation */
+button[type="submit"]:hover {
+animation: ani9 0.4s ease-in-out infinite alternate;
+}
+@keyframes ani9 {
+0% {
+    transform: translateY(3px);
+}
+100% {
+    transform: translateY(5px);
+}
+}
+.question_01_class, .question_02_class, .choices_class{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ff73a7 ;
+    width: 130px;
+    height: 50px;
+}
+.question_02_class{
+    width: calc(100% - 130px);
+    background: #56e8d7;
+ }
+
+h3{
+    font-family: 'Satisfy', cursive;
+    font-weight: bold;
+    font-size: 18pt;
+}
+h2{
+   font-family: 'Bree Serif', serif;
+    font-size: 20px;
+}
+h1{
+    font-size: 32pt;
+}
+.alert_error{
+position: absolute;
+display: flex;
+flex-direction: column;
+text-align: center;
+justify-content: center;
+top:5%;
+left:1%;
+width: 380px;
+height: 200px;
+color: white;
+z-index: 2;
+background-color: #660000;
+border: 2px solid red;
+border-radius: 10px;
+font-family: 'Bree Serif', serif;
+font-size: 40px;
+}
+</style>
+
+<div class="top_01">
+    <h1>Vote  page </h1>
+</div>
+
+<div class="top_02">
+    <div class="question_01_class">
+        <h3>Question  :</h3>
+    </div>
+    <div class="question_02_class">
+        <h2>{{question.title}}</h2>
+    </div>
+</div>
+
+
+
+<!--<form method="POST" action="/polls/{{question.id}}/">-->
+<form method="POST" action="{% url 'vote_poll_name' question.id %}">
+{% csrf_token %}
+
+
+<!-- Gender: Female or Male -->
+<div class="field">
+    <div class="choices_class">
+        <h3>Choices : </h3>
+    </div>
+    <div class='radio-container'>
+    </div>
+</div>
+
+<div class="group_submit">
+    <button type = "submit" value="Vote"> Vote </button>
+</div>
+
+</form>
+
+<div class="top_01">
+<p>Poll is created by {{question.created_by.username}} </p>
+</div>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class = "alert_error" id = "alert_error" >
+            {{message}}
+        </div>
+    {% endfor %}
+{% endif %}
+
+{% endblock content%}
+
+{% block scripts %}
+<script>
+
+$(document).ready(function(){
+    let div_data = "";
+    let i = 0;                            <!-- question = Question_Model.objects.get(id=id) -->
+    {% for choice in question.choices %}  <!-- context = {} -->
+                                          <!-- context['question'] = question  -->
+        div_data = "<input  id='{{choice.text}}' class='gender' name='choice' type='radio' value='{{choice.id}}'>" +
+                    "<label for='{{choice.text}}'>{{choice.text}} ({{ choice.votes }})</label>"
+        console.log('div_data', div_data)
+        $(".radio-container").append(div_data);
+
+        $(".radio-container label[for='{{choice.text}}']")[0].style.width = $(".radio-container label[for='{{choice.text}}']").width() + 40 + "px";
+
+    {% endfor %}
+
+});
+
+$(document).ready(function(){
+    setTimeout(function(){
+        document.getElementById("alert_error").style.display = "none";
+        }, 4000);
+});
+
+</script>
+{% endblock scripts %}

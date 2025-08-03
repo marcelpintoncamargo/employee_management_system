@@ -1,0 +1,103 @@
+{% load static %}
+{% include 'base_template_02.html' %}
+
+{% block head %}
+    <title>Profiles Data</title>
+    <!-- Alert message .css-->
+    <link rel="stylesheet" type="text/css" href="{% static 'styles/alert_message.css' %}">
+    <!-- Buttons style -->
+    <link rel="stylesheet" type="text/css" href="{% static 'styles/buttons.css' %}">
+    <!-- Table Style -->
+    <link rel="stylesheet" type="text/css" href="{% static 'styles/table_style.css' %}">
+{% endblock head%}
+
+{% block content %}
+<h2>Profile Details from users</h2>
+<div class="table-wrapper">
+    <table class="fl-table">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Designation</th>
+            <th>Salary</th>
+            <th>Gender</th>
+            <th>Updated at</th>
+            <th>Created at</th>
+            <th>Profile Picture</th>
+            <th>Edit</th>
+            <th>Exclude</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for profile in profiles %}
+        <tr class="row_styles">
+            <td>{{profile.user.id}}</td>
+            <td>{{profile.user.first_name}}</td>
+            <td>{{profile.user.last_name}}</td>
+            <td>{{profile.user.username}}</td>
+            <td>{{profile.user.email}}</td>
+            <td>{{profile.designation}}</td>
+            <td>{{profile.salary}}</td>
+            <td>{{profile.gender}}</td>    <!-- Date is in PHP format !!!-->
+            <td>{{profile.updated_at|date:'d-M-Y H:i:s' }}</td> 
+            <td>{{profile.created_at|date:'d-M-Y H:i:s' }}</td> 
+            <td>{% if profile.picture %}
+                <img src = {{profile.picture.url}}  height="50"/>
+                {% endif %}
+            </td>
+            <td class="td_edit">
+                <!-- <a href="{% url 'employee_edit_name' profile.user.id %}"> -->
+                <a href = "/employee/{{profile.user.id}}/edit/">
+                    <i class="fa fa-edit" id = "icon_edit" aria-hidden="true"></i>
+                </a>
+            </td>
+            <td class="td_trash">
+                <div onclick="dialog_function()" class="trash"  
+                        data-url="{% url 'employee_delete_name' profile.user.id %}">
+                        <i class="fa fa-trash" name="trash" aria-hidden="true"></i>
+                </div>
+            </td>
+        </tr>
+        {% endfor %} 
+        <tbody>
+    </table>
+</div>    
+
+<!-- Delete Box Containers !!! -->
+<div id="id01" class="modal">
+    <span onclick="close_function()" class="close" title="Close Modal">×</span>
+    <div class="title">
+      <h1>Delete Account</h1>
+      <p>Are you sure you want to delete your account?</p> 
+    </div>
+    <div class="buttons_choice">
+        <button type="button" onclick="delete_function()" class="delete_btn">Cancel</button>
+        <button type="button" onclick="confirm_function()" class="confirm_btn">Confirm</button>
+    </div>
+</div>
+<div id="delete_box">
+    <div class="title">
+        <h1>Cancel the operation</h1>
+    </div>
+</div>
+<div id="confirm_box">
+    <div class="title">
+        <h1>Confirm the operation</h1>
+    </div>
+</div>
+<!-- Finish Delete Box Containers !!! -->
+{% endblock content %}
+
+<!-- The order in javascripts matter !!!-->
+<!--Ajax jquery library .js -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<!--Alert message .js -->
+<script src="{% static 'styles/alert_message.js' %}"></script>
+
+
+
+

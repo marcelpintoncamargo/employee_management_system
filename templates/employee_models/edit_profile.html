@@ -1,0 +1,306 @@
+{% load static %}
+{% include 'base_template_02.html' %}
+
+{% block head %}
+    <title>Edit Profile</title>
+    <!-- Table Style -->
+    <link rel="stylesheet" type="text/css" href="{% static 'styles/add_profile.css' %}">
+{% endblock head%}
+
+{% block content %}
+<div class="overlay">
+<form method = "POST" action = "http://127.0.0.1:8000/employee/{{profile.user.id}}/edit/"  enctype="multipart/form-data">
+    <!-- action = "/employee/{{profile.user.id}}/edit/" -->
+    <!-- action = "{% url 'employee_edit_name' profile.user.id %}" -->
+    <!-- action = "http://127.0.0.1:8000/employee/{{profile.user.id}}/edit/" -->
+
+{% csrf_token %} 
+    <div class="con">
+        <header class="head-form">
+
+          <h2>Edit Profile</h2>
+          <p>Fill up the credentials</p>
+        </header>
+        <br>
+        <div class="field-set">
+            <div class="fields">
+                <div class="field_label">
+                    <label for="first_name_id">First name</label>
+                </div>
+                <div class="field_item">
+                    <!-- First name Input-->
+                    <span class="input-item">
+                    <i class="fa fa-user-circle"></i>
+                    </span>
+                    <input class="input_text" id="first_name_id" type="text" name="first_name"
+                             placeholder="First Name" autocomplete="off" value = "{{profile.user.first_name}}" required />
+                </div>
+            </div>
+            <div class="fields">
+                <div class="field_label">
+                    <label for="last_name_id">Last name</label>
+                </div>
+                <div class="field_item">
+                    <!-- Last name Input-->
+                    <span class="input-item">
+                    <i class="fa fa-user-circle"></i>
+                    </span>
+                    <input class="input_text" id="last_name_id" type="text" name="last_name"
+                             placeholder="Last Name" autocomplete="off" value = "{{profile.user.last_name}}" required />
+                </div>
+            </div>
+            <div class="fields">
+                <div class="field_label">
+                    <label for="username_id">Username</label>
+                </div>
+                <div class="field_item">
+                    <!-- User name Input-->
+                    <span class="input-item">
+                    <i class="fa fa-user-circle"></i>
+                    </span>
+                    <input class="input_text" id="username_id" type="text" name="username"
+                             placeholder="User Name" autocomplete="off" value = "{{profile.user.username}}" required />
+                </div>
+            </div>
+            <div class="fields">
+                <div class="field_label">
+                    <label for="email_id">Email</label>
+                </div>
+                <div class="field_item">
+                    <!-- Email Input-->
+                    <span class="input-item">
+                    <i class="fa fa-user-circle"></i>
+                    </span>
+                    <input class="input_text" id="email_id" type="text" name="email"
+                             placeholder="Email" autocomplete="off" value="{{profile.user.email}}" required />
+                </div>
+            </div>
+            <div class="fields">
+                <div class="field_label">
+                    <label for="pwd_01">Password</label>
+                </div>
+                <div class="field_item">
+{#                    <!-- Password -->#}
+{#                    <span class="input-item">#}
+{#                    <i class="fa fa-key"></i>#}
+{#                    </span>#}
+{#                    <input class="input_text"  id="pwd_01" type="password"  name="password1"#}
+{#                            placeholder="Password" autocomplete="off"  required />#}
+{#                    <span>#}
+{#                    <i class="fa fa-eye" aria-hidden="true"  type="button" id="eye_01"></i>#}
+{#                    </span>#}
+                </div>
+            </div>
+            <div class="fields">
+                <div class="field_label">
+                    <label for="pwd_02">Confirm Password</label>
+                </div>
+                <div class="field_item">
+{#                     <!-- Confirm Password -->#}
+{#                     <span class="input-item">#}
+{#                     <i class="fa fa-key"></i>#}
+{#                     </span>#}
+{#                     <input class="input_text"  id="pwd_02" type="password"  name="password2"#}
+{#                             placeholder="Confirm Password" autocomplete="off"  required />#}
+{#                     <span>#}
+{#                     <i class="fa fa-eye" aria-hidden="true"  type="button" id="eye_02"></i>#}
+{#                     </span>#}
+                </div>
+            </div>
+            <div class="fields">
+                <div class="field_label">
+                    <label for="image_id">Upload Image</label>
+                </div>
+                <div class="field_item">
+                    <!-- Image Input-->
+                    <span class="input-item">
+                    <i id="SelectFile" class="fa fa-camera"></i>
+                    </span>
+                    <input type="file" name="profile_image" id="upload_file" />
+                    {% if profile.picture %}
+                    <input class="input_text" id="image_id" type="text" placeholder="Upload Profile Image"
+                           autocomplete="off" value="{{profile.picture.url}}" required />
+                    {% else %}
+                    <input class="input_text" id="image_id" type="text" placeholder="Upload Profile Image"
+                           autocomplete="off"  required />
+                    {% endif %}
+                </div>
+            </div>
+            <div class="fields">
+                <div class="field_label">
+                    <label for="designation_id">Designation</label>
+                </div>
+                <div class="field_item">
+                    <!-- Designation Input-->
+                    <span class="input-item">
+                    <i class="fa fa-user-circle"></i>
+                    </span>
+                    <input class="input_text" id="designation_id" type="text" name="designation"
+                             placeholder="Designation" autocomplete="off" value="{{profile.designation}}" required />
+                </div>
+            </div>
+            <div class="fields">
+                <div class="field_label">
+                    <label for="salary_id">Salary</label>
+                </div>
+                <div class="field_item">
+                    <!-- Salary Input-->
+                    <span class="input-item">
+                    <i class="fa fa-user-circle"></i>
+                    </span>
+                    <input class="input_text" id="salary_id" type="number" name="salary" placeholder="Salary"
+                           autocomplete="off" min="0" max="10000" step="500" value="{{profile.salary}}" required />
+                </div>
+            </div>
+            <div class="fields">
+                <div class="field_label">
+                    <label for="phone_id">Phone</label>
+                </div>
+                <div class="field_item">
+                    <!-- Salary Input-->
+                    <span class="input-item">
+                    <i class="fa fa-user-circle"></i>
+                    </span>
+                    {% if profile.phone %}
+                    <input class="input_text" id="phone_id" type="tel" name="phone" placeholder="(16) 9 9748 0880"
+                           pattern="[(][0-9]{2}[)] [0-9]{1} [0-9]{4} [0-9]{4}" value="{{profile.phone}}" required />
+                    {% else %}
+                    <input class="input_text" id="phone_id" type="tel" name="phone" placeholder="(16) 9 9748 0880"
+                           pattern="[(][0-9]{2}[)] [0-9]{1} [0-9]{4} [0-9]{4}"  required />
+                    {% endif %}
+                </div>
+            </div>
+            <div class="fields">
+                <div class="field_label">
+                    <label for="submit_id">Submit</label>
+                </div>
+                <div class="field_item">
+                    <!-- button LogIn -->
+                    <button id="submit_id" class="log-in"> Edit Profile</button>
+                </div>
+            </div>
+            <!-- Gender: Female or Male -->
+            <div class="fields">
+                <div class="field_label">
+                    <label for="gender_id">Gender</label>
+                </div>
+                <div class="field_item">
+                    <div class='radio-container'>
+                      <input  id='gender-female' class="gender" name='gender' type='radio' value='Female'>
+                      <label for='gender-female'>Female</label>
+                      <input id='gender-male' class="gender" name='gender' type='radio' value='Male'>
+                      <label for='gender-male'>Male</label>
+                      <input hidden id="gender_id" type="text" class="gender_options" name="gender_options"
+                              value = "{{profile.gender}}"/>
+                    </div>
+                </div>
+            </div>
+            <div class="field_image">
+                <label id="img_label" for="img_photo">Chosen photo</label>
+                {% if profile.picture %}
+                    <img id='img_photo' src = "{{profile.picture.url}}"  height="200" alt=""/>
+                {% else %}
+                    <img id='img_photo' height="200" alt="Image"/>
+                {% endif %}
+            </div>
+            <div class="field_image">
+                <!-- Datetime with updated information !!! -->
+                 <label id="created_at" for="created_at">Created at: </label>
+                 <input type="datetime-local" id="created_at" name="created_at" value= "{{profile.created_at|date:'Y-m-d\TH:i:s'}}" />
+            </div>
+            <div class="field_image">
+                <!-- Datetime with updated information !!! -->
+                 <label id="updated_at" for="updated_at">Updated at: </label>
+                 <input type="datetime-local" id="updated_at" name="updated_at" value= "{{profile.updated_at|date:'Y-m-d\TH:i:s'}}" />
+            </div>
+        </div>
+    </div>
+</form>
+</div>
+
+{% if messages %}
+{% for message in messages %}
+    <div class = "alert_error" id = "alert_error" >
+        {{message}}
+    </div>
+{% endfor %}
+{% endif %}
+{% endblock content %}
+
+{% block script %}
+<script>
+$(document).ready(function(){
+    $('.gender').click(function(){
+        var text = "";
+        $('.gender:checked').each(function(){
+            text += $(this).val() + ",";
+        });
+        text = text.substring(0, text.length - 1);
+        $('.gender_options').val(text);
+    });
+});
+//window.onload = function(){
+$(document).ready(function(){
+    console.log('oii')
+    console.log($('.gender_options').val())
+    if ($('.gender_options').val() === 'Female'){
+        console.log('Female')
+      console.log(($('.gender_options').val() === 'Female'))
+      $('#gender-female').prop("checked", true);
+    }
+    else if ($('.gender_options').val() === 'Male'){
+         console.log('Male')
+      $('#gender-male').prop("checked", true);
+    }
+});
+$("#SelectFile").click(function(){
+    $("input[type='file']").trigger('click');
+    upload_image();
+})
+$('input[type="file"]').on('change', function(){
+    var val = $(this).val();
+    console.log(val)
+
+    $("input[type='text']#image_id").val(val);
+    // $("input[type='text']#profile_image").attr('value', val);
+})
+function upload_image(){
+    var fileUploadEl = document.getElementById('upload_file')
+    var srcImgEl = document.getElementById('img_photo')
+    fileUploadEl.addEventListener("change", function(e){
+        srcImgEl.src = URL.createObjectURL(e.target.files[0]);
+    }, false);
+}
+function getDateTime() {
+    var now     = new Date();
+    var year    = now.getFullYear();
+    var month   = now.getMonth()+1;
+    var day     = now.getDate();
+    var hour    = now.getHours();
+    var minute  = now.getMinutes();
+    var second  = now.getSeconds();
+    if(month.toString().length === 1) {
+         month = '0'+month;
+    }
+    if(day.toString().length === 1) {
+         day = '0'+day;
+    }
+    if(hour.toString().length === 1) {
+         hour = '0'+hour;
+    }
+    if(minute.toString().length === 1) {
+         minute = '0'+minute;
+    }
+    if(second.toString().length === 1) {
+         second = '0'+second;
+    }
+    var dateTime = year+'-'+month+'-'+day+' '+hour+':'+minute  +':'+second;
+
+    return dateTime;
+}
+ $(document).ready(function() {
+    currentTime = getDateTime();
+     ///$("input[type='datetime-local'][id$='updated_at']").val(currentTime)
+});
+</script>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% load static %}
+{% include 'base_template_02.html' %}
+
+{% block head %}
+    <title>Votes details</title>
+    <!-- Table Style -->
+    <link rel="stylesheet" type="text/css" href="{% static 'styles/table_style.css' %}">
+{% endblock head%}
+
+{% block content %}
+
+<div class="table-wrapper">
+<table class="fl-table">
+    <tr>
+    <tr>
+        <th>Question</th>
+        <td>{{question.title}}</td>
+    {% for choice in question.choices %}
+    </tr>
+    <tr>
+        <th>Choices</th>
+        <td>{{choice.text}} ({{choice.votes}})</td>
+    </tr>
+    {% endfor %}
+    <tr>
+        <th>Created by</th>
+        <td>{{question.created_by.username}}</td>
+    </tr>
+</table>
+</div>
+
+{% endblock content%}
+
+

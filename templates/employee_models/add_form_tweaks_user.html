@@ -1,0 +1,151 @@
+{% load static %}
+{% load widget_tweaks %}
+{% include 'base_template_02.html' %}
+
+{% block head %}
+    <title>Add User</title>
+    <!-- Register template style css -->
+    <link rel="stylesheet" type="text/css" href="{% static 'styles/add_profile.css' %}">
+{% endblock head%}
+
+
+{% block content %}
+<div class="overlay_register">
+<form class="register" method = "POST" action = "/employee/employee_model_add_submit_path/" >
+        {% csrf_token %}
+    <div class="con">
+        <header class="head-form">
+          <h2>Add user</h2>
+          <p>Sign up here using your credentials</p>
+        </header>
+        <br>
+        <div class="field-set-register">
+            <div class="field_register">
+                <!-- First name Input-->
+                <span class="input-item">
+                <i class="fa fa-user-circle"></i>
+                </span>
+                {% render_field user_form.first_name placeholder=user_form.first_name.label class="input_text" %}
+            </div>
+            <div class="field_register">
+                <!-- Last name Input-->
+                <span class="input-item">
+                <i class="fa fa-user-circle"></i>
+                </span>
+                {% render_field user_form.last_name placeholder=user_form.last_name.label class="input_text" %}
+
+            </div>
+            <div class="field_register">
+                <!-- User name Input-->
+                <span class="input-item">
+                <i class="fa fa-user-circle"></i>
+                </span>
+                <input class="input_text" id="txt-input" type="text" name="username"
+                         placeholder="User Name" autocomplete="off" required />
+                {% render_field user_form.user_name placeholder=user_form.user_name.label class="input_text" %}
+            </div>
+            <div class="field_register">
+                <!-- Email Input-->
+                <span class="input-item">
+                <i class="fa fa-user-circle"></i>
+                </span>
+                {% render_field user_form.email placeholder=user_form.email.label class="input_text" %}
+            </div>
+            <div class="field_register">
+                <!-- Password -->
+                <span class="input-item">
+                <i class="fa fa-key"></i>
+                </span>
+                {% render_field user_form.password placeholder=user_form.password.label class="input_text" id="pwd_01" %}
+                <span>
+                <i class="fa fa-eye" aria-hidden="true"  type="button" id="eye_01"></i>
+                </span>
+            </div>
+            <div class="field_register">
+                <!-- Confirm Password -->
+                <span class="input-item">
+                <i class="fa fa-key"></i>
+                </span>
+                <input class="input_text"  id="pwd_02" type="password"  name="password2"
+                        placeholder="Confirm Password" autocomplete="off"  required />
+                <span>
+                <i class="fa fa-eye" aria-hidden="true"  type="button" id="eye_02"></i>
+                </span>
+
+            </div>
+            <!-- button LogIn -->
+            <button class="log-in">Add user </button>
+        </div>
+    </div>
+</form>
+</div>
+
+{% endblock content %}
+
+{% if messages %}
+{% for message in messages %}
+    <div class = "alert_error" id = "alert_error" >
+        {{message}}
+    </div>
+{% endfor %}
+{% endif %}
+
+
+
+
+<script>
+
+$(document).ready(function(){
+    setTimeout(function(){
+        document.getElementById("alert_error").style.display = "none";
+        }, 4000);
+});
+
+
+// Show and Hide password when click !!!
+function show_01() {
+    var p = document.getElementById('pwd_01');
+    p.setAttribute('type', 'text');
+}
+
+function hide_01() {
+    var p = document.getElementById('pwd_01');
+    p.setAttribute('type', 'password');
+}
+
+var pwShown_01 = 0;
+
+document.getElementById("eye_01").addEventListener("click", function () {
+    if (pwShown_01 == 0) {
+        pwShown_01 = 1;
+        show_01();
+    } else {
+        pwShown_01 = 0;
+        hide_01();
+    }
+}, false);
+
+// Show and Hide password when click !!!
+function show_02() {
+    var p = document.getElementById('pwd_02');
+    p.setAttribute('type', 'text');
+}
+
+function hide_02() {
+    var p = document.getElementById('pwd_02');
+    p.setAttribute('type', 'password');
+}
+
+var pwShown_02 = 0;
+
+document.getElementById("eye_02").addEventListener("click", function () {
+    if (pwShown_02 == 0) {
+        pwShown_02 = 1;
+        show_02();
+    } else {
+        pwShown_02 = 0;
+        hide_02();
+    }
+}, false);
+
+</script>

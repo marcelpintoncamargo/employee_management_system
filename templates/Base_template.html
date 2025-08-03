@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Base Template</title>
+    <!-- Icon -->
+    <link rel="icon" href="{% static '../media/paw_color02_inverse.jpg' %}" >
+    <!-- font awesome icons-->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <!-- Base template style -->
+    <link rel="stylesheet" type="text/css" href="{% static 'styles/base_template.css' %}">
+
+</head>
+<body>
+    <div class="header_horizontal">
+        <div class="icon_header">
+            <label class="icon_label">Home</label>
+            <a href = "{% url 'success_name' %}">
+                <i class="fa fa-home" id = "icon_home" aria-hidden="true"></i>
+            </a>
+        </div>
+        <div class="icon_header">
+            <label class="icon_label">Profile</label>
+            <a href = "{% url 'employee_list_name' %}">
+                <i class="fa fa-file" id = "icon_document" aria-hidden="true"></i>
+            </a>
+        </div>
+        <div class="icon_header">
+            <label class="icon_label">Add User</label>
+            <a href = "{% url 'employee_add' %}">
+                <i class="fa fa-user" id = "icon_sign_out" aria-hidden="true"></i>
+            </a>
+        </div>
+        <div class="icon_header">
+            <label class="icon_label">Log out</label>
+            <a href = "{% url 'user_logout_name' %}">
+                <i class="fa fa-sign-out" id = "icon_sign_out" aria-hidden="true"></i>
+            </a>
+        </div>
+    </div>
+
+    <div class="logged_user">
+        <label class="label_logged">User  {{user.username}} is logged in successfully </label> 
+    </div>
+
+</body>
+</html>

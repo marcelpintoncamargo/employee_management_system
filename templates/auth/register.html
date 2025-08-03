@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register User</title>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+
+     <!--font awesome icons -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <!-- Register template style css -->
+    <link rel="stylesheet" type="text/css" href="{% static 'styles/add_profile.css' %}">
+</head>
+
+<body>
+<div class="overlay_register">
+<form class="register" method = "POST" action = "/register_path/" >   <!-- Do not need action, because I hava an render(request, register.html)-->
+        {% csrf_token %}
+    <div class="con">
+        <header class="head-form">
+          <h2>Register</h2>
+          <p>Sign up here using your credentials</p>
+        </header>
+        <br>
+        <div class="field-set-register">
+            <div class="field_register">
+                <!-- First name Input-->
+                <span class="input-item">
+                <i class="fa fa-user-circle"></i>
+                </span>
+                <input class="input_text" id="txt-input" type="text" name="first_name"
+                         placeholder="First Name" autocomplete="off" required />
+            </div>
+            <div class="field_register">
+                <!-- Last name Input-->
+                <span class="input-item">
+                <i class="fa fa-user-circle"></i>
+                </span>
+                <input class="input_text" id="txt-input" type="text" name="last_name"
+                         placeholder="Last Name" autocomplete="off" required />
+            </div>
+            <div class="field_register">
+                <!-- User name Input-->
+                <span class="input-item">
+                <i class="fa fa-user-circle"></i>
+                </span>
+                <input class="input_text" id="txt-input" type="text" name="username"
+                         placeholder="User Name" autocomplete="off" required />
+            </div>
+            <div class="field_register">
+                <!-- Email Input-->
+                <span class="input-item">
+                <i class="fa fa-user-circle"></i>
+                </span>
+                <input class="input_text" id="txt-input" type="text" name="email"
+                         placeholder="Email" autocomplete="off" required />
+            </div>
+            <div class="field_register">
+                <!-- Password -->
+                <span class="input-item">
+                <i class="fa fa-key"></i>
+                </span>
+                <input class="input_text"  id="pwd_01" type="password"  name="password1"
+                        placeholder="Password" autocomplete="off"  required />
+                <span>
+                <i class="fa fa-eye" aria-hidden="true"  type="button" id="eye_01"></i>
+                </span>
+            </div>
+            <div class="field_register">
+                <!-- Confirm Password -->
+                <span class="input-item">
+                <i class="fa fa-key"></i>
+                </span>
+                <input class="input_text"  id="pwd_02" type="password"  name="password2"
+                        placeholder="Confirm Password" autocomplete="off"  required />
+                <span>
+                <i class="fa fa-eye" aria-hidden="true"  type="button" id="eye_02"></i>
+                </span>
+
+            </div>
+            <!-- button LogIn -->
+            <button class="log-in"> Sign up </button>
+        </div>
+    </div>
+</form>
+</div>
+
+{% if messages %}
+{% for message in messages %}
+    <div class = "alert_error" id = "alert_error" >
+        {{message}}
+    </div>
+{% endfor %}
+{% endif %}
+
+
+</body>
+
+<script>
+
+$(document).ready(function(){
+    setTimeout(function(){
+        document.getElementById("alert_error").style.display = "none";
+        }, 4000);
+});
+
+
+// Show and Hide password when click !!!
+function show_01() {
+    var p = document.getElementById('pwd_01');
+    p.setAttribute('type', 'text');
+}
+
+function hide_01() {
+    var p = document.getElementById('pwd_01');
+    p.setAttribute('type', 'password');
+}
+
+var pwShown_01 = 0;
+
+document.getElementById("eye_01").addEventListener("click", function () {
+    if (pwShown_01 == 0) {
+        pwShown_01 = 1;
+        show_01();
+    } else {
+        pwShown_01 = 0;
+        hide_01();
+    }
+}, false);
+
+// Show and Hide password when click !!!
+function show_02() {
+    var p = document.getElementById('pwd_02');
+    p.setAttribute('type', 'text');
+}
+
+function hide_02() {
+    var p = document.getElementById('pwd_02');
+    p.setAttribute('type', 'password');
+}
+
+var pwShown_02 = 0;
+
+document.getElementById("eye_02").addEventListener("click", function () {
+    if (pwShown_02 == 0) {
+        pwShown_02 = 1;
+        show_02();
+    } else {
+        pwShown_02 = 0;
+        hide_02();
+    }
+}, false);
+
+</script>
+</html>
+

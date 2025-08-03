@@ -1,0 +1,57 @@
+{% load static %}
+{% include 'base_template_02.html' %}
+
+{% block head %}
+    <title>Polls Index</title>
+    <!-- Table Style -->
+    <link rel="stylesheet" type="text/css" href="{% static 'styles/table_style.css' %}">
+{% endblock head%}
+
+
+{% block content %}
+
+{% if questions.count > 1 %}
+    <h2>There are {{polls_count}} {{title}} available </h2>
+{% elif questions.count == 1 %}
+    <h2>There is {{polls_count}} {{title}} available </h2>
+{% endif %}
+
+
+<div class="table-wrapper">
+<table class="fl-table">
+    <thead>
+    <tr>
+        <th>Question</th>
+        <th>Status</th>
+        <th>Vote</th>
+        <th>Details</th>
+        <th>Created by</th>
+        <th>Created at</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% if questions %}
+        {% for question in questions %}
+            <tr class="row_styles">
+                <!-- <a href = "/polls/{{question.id}}/details/"> -->
+                <td> <a href = "{% url 'poll_details_name' question.id  %}"> {{question.title}} </a> </td>
+                <!-- <a href = "/polls/{{question.id}}/edit/"> -->
+                <td> <a href = "{% url 'poll_edit_name' question.id  %}"> {{question.status}} </a> </td>
+                <!-- <a href = "/polls/{{question.id}}/"> -->
+                <td> <a href = "{% url 'vote_poll_name' question.id  %}"> Vote Poll </a> </td>
+                <!-- <a href = "/polls/{{question.id}}/details/"> -->
+                <td> <a href = "{% url 'poll_details_name' question.id  %}"> Votes dispute </a> </td>
+
+
+                <td>{{question.created_by}}</td>
+                <td>{{question.create_at|date:'d-M-Y H:i:s' }}</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+    {% else %}
+        <p>There is no question available</p>
+    {% endif %}
+
+{% endblock content %}

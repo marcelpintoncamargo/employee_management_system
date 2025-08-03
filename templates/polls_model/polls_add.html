@@ -1,0 +1,57 @@
+{% load static %}
+{% include 'base_template_02.html' %}
+
+{% block head %}
+    <title>Add Poll</title>
+    <!-- Table Style -->
+    <link rel="stylesheet" type="text/css" href="{% static 'styles/table_style_polls_add.css' %}">
+{% endblock head%}
+
+{% block content %}
+<label class="employee_title">
+ADD A NEW QUESTION AND CHOICES
+</label>
+
+<form action="/polls/polls_add_submit_path/" method="post" enctype="multipart/form-data">
+{% csrf_token %}
+<div class="table-wrapper">
+    <table class="fl-table">
+        <tr class="question">
+            <th>Question</th>
+            <td>
+                <input type="text" class="input" id="txt-input" name="question" placeholder="question" autocomplete="off"  required>
+            </td>
+        </tr>
+        <tr class="choices">
+            <th>Choices</th>
+            <td>
+                <input type="text" class="input" id="txt-input" name="choices" placeholder="choices" autocomplete="off"  required>
+            </td>
+        </tr>
+    </table>
+</div>
+
+<div class="group_submit">
+    <input type="submit" class="button submit" value="Submit Student">
+</div>
+</form>
+
+<div class="choice_group">
+    <button id = "add_choices"> Add Choices </button>
+    <button id = "remove_choices"> Remove Choices </button>
+</div>
+{% endblock content %}
+
+<script>
+// Javascript to add new choices !!!
+$("#add_choices").click(function () {
+    let div_data = "";
+    div_data = "<tr class='choices'><th>Choices</th><td><input type='text' class='input' id='txt-input' name='choices' placeholder='choices' autocomplete='off'  required></td></tr>"
+    console.log('div_data', div_data)
+    $(".fl-table").append(div_data);
+});
+
+$("#remove_choices").click(function () {
+    $(".fl-table tr:last-child").remove()
+});
+</script>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+    {% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in</title>
+    <!-- Icon -->
+    <link rel="icon" href="{% static '../media/paw_color02_inverse.jpg' %}" >
+    <!--font awesome icons -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <!-- Login Style css -->
+    <link rel="stylesheet" type="text/css" href="{% static 'styles/add_profile.css' %}">
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+</head>
+<style>
+.alert_error{
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    text-align: center;	
+    justify-content: center;
+    top:5%;
+    left:1%;
+    width: 380px;
+    height: 200px;
+    color: white;
+    z-index: 2;
+    font-family: 'Times New Roman';
+    font-size: 20pt;
+    background-color: #660000;
+    border: 2px solid red;
+    border-radius: 10px;
+}
+</style>
+<body>
+<div class="overlay_register">
+<div class="container_register_01">
+<form class="register" method = "POST" class="post-form">  
+<!-- Do not need action, because I have a render(request, login.html)-->
+{% csrf_token %}
+    <div class="con">
+        <header class="head-form">
+          <h2>Log In</h2>
+          <p>Sign in here using your username and password</p>
+        </header>
+        <br>
+        <div class="field-set-register">
+            <div class="field_register">
+                <!-- user name -->
+                <span class="input-item">
+                   <i class="fa fa-user-circle"></i>
+                </span>
+                <!-- user name Input-->
+                <input class="input_text" id="txt-input" type="text" name="username"
+                         placeholder="UserName" autocomplete="off" required />
+            </div>
+            <div class="field_register">
+                <!-- Password -->
+                <span class="input-item">
+                <i class="fa fa-key"></i>
+                </span>
+                <!-- Password Input-->
+                <input class="input_text"  id="pwd" type="password"  name="password"
+                        placeholder="Password" autocomplete="off"  required>
+                <!--  Show/hide password  -->
+                <span>
+                <i class="fa fa-eye" aria-hidden="true"  type="button" id="eye"></i>
+                </span>
+            </div>
+            <!-- button LogIn -->
+            <button type="submit" value="Log in" >Log in </button>
+            <!-- <button class="log-in"> Log In </button> -->
+
+
+        </div>
+    </div>
+</form>
+</div>
+<div class="container_register_02">
+     <div class="field_register">
+        <!--  Forgot Password button-->
+        <button class="frgt-pass">Forgot Password</button>
+    </div>
+    <div class="field_register">
+        <!--  Sign Up button -->
+        <a href = "{% url 'register_name' %}" >
+            <!-- href ="../register_path" -->
+        <button class="sign-up"> Sign up
+            <i class="fa fa-user-plus" aria-hidden="true"></i>
+        </button>
+        </a>
+    </div>
+</div>
+</div>
+
+{% for message in messages %}
+    <div class = "alert_error" id = "alert_error" >
+        {{message}}
+    </div>
+{% endfor %}
+</body>
+<script>
+
+$(document).ready(function(){
+    setTimeout(function(){
+        document.getElementById("alert_error").style.display = "none";
+        }, 4000);
+});
+
+
+// Show and Hide password when click !!!
+function show() {
+    var p = document.getElementById('pwd');
+    p.setAttribute('type', 'text');
+}
+
+function hide() {
+    var p = document.getElementById('pwd');
+    p.setAttribute('type', 'password');
+}
+
+var pwShown = 0;
+
+document.getElementById("eye").addEventListener("click", function () {
+    if (pwShown == 0) {
+        pwShown = 1;
+        show();
+    } else {
+        pwShown = 0;
+        hide();
+    }
+}, false);
+
+</script>
+
+</html>

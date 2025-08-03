@@ -1,0 +1,116 @@
+/* Fonts Form Google Font ::- https://fonts.google.com/  -:: */
+@import url('https://fonts.googleapis.com/css?family=Abel|Abril+Fatface|Alegreya|Arima+Madurai|Dancing+Script|Dosis|Merriweather|Oleo+Script|Overlock|PT+Serif|Pacifico|Playball|Playfair+Display|Share|Unica+One|Vibur');
+@import url('https://fonts.googleapis.com/css2?family=Trirong:ital,wght@0,500;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Satisfy&display=swap');
+/* End Fonts */
+/* Start Global rules */
+* {
+padding: 0;
+margin: 0;
+box-sizing: border-box;
+/*font-family: 'Playfair Display', serif;*/
+/*font-family: 'Trirong', serif;*/
+/*font-family: 'Pacifico', cursive;*/
+font-family: 'Satisfy', cursive;
+font-weight: bold;
+font-size: 18pt;
+}
+/* End Global rules */
+body {
+/*background-image: linear-gradient(-225deg, #E3FDF5 0%, #FFE6FA 100%);*/
+/*background-image: linear-gradient(to top, #a8edea 0%, #fed6e3 100%);*/
+background-image: conic-gradient(#56e8d7 0deg, #ff73a7 90deg, #56e8d7 180deg, #ff73a7 270deg, #56e8d7 360deg);
+background-attachment: fixed;
+background-repeat: no-repeat;
+opacity: .95;
+/* background-image: linear-gradient(to top, #d9afd9 0%, #97d9e1 100%); */
+}
+.top{
+position:relative;
+width:100%;
+height:40px;
+background-color: transparent;
+display: flex;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+}
+.container{
+position: relative;
+display: flex;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+width: 100%;
+height: 120px;
+margin-top: -120px;
+background-color: transparent;
+border-top: 2px solid green;
+border-bottom: 2px solid green;
+transition: 1s;
+}
+.header_horizontal{
+float:left;
+position:relative;
+display:flex;
+flex-direction: row;
+justify-content: center;
+width: 1800px;
+height: 100px;
+background-color: rgb(129, 243, 205);
+text-align: center;
+}
+.icon_header{
+display:flex;
+flex-direction: column;
+background-image: linear-gradient(-225deg, #E3FDF5 50%, #FFE6FA 50%);
+width:120px;
+height: 100px;
+border: 2px solid black;
+justify-content: center;
+}
+#icon_document, #icon_sign_out, #icon_home{
+color: red;
+font-size: 30px;
+background-color: black;
+padding: 12px;
+border-radius: 50%;
+border: 2px solid black;
+}
+#icon_toolbar_down, #icon_toolbar_up{
+color: white;
+font-size: 30px;
+background-image: linear-gradient(-225deg, #56e8d7 50%, #ff73a7 50%);
+padding: 12px;
+border: 2px solid black;
+}
+#icon_toolbar_up{
+display: none;
+}
+.icon_header:hover #icon_document, .icon_header:hover #icon_sign_out, .icon_header:hover #icon_home{
+color: white;
+}
+.icon_label{
+color: black;
+}
+.logged_user{
+float: left;
+position: relative;
+display:flex;
+flex-direction: column;
+width:100%;
+height:100px;
+/* background-color: chocolate; */
+font-size: 15pt;
+text-align: center;
+text-transform: uppercase;
+}
+.label_logged{
+display:flex;
+flex-direction: column;
+width:100%;
+height: 100%;
+justify-content: center;
+font-size: 15pt;
+}

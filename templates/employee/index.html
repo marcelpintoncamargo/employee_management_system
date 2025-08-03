@@ -1,0 +1,56 @@
+{% extends 'base_template_02.html' %}
+{% load poll_extras %}
+{% block content %}
+    
+    {% if request.role == 'Admin' %}
+    <!-- <a href="/employee/add"> Add employee </a> -->
+    <a href="{% url 'employee_add' %}"> Add employee </a>
+    {% endif %}
+
+    <h2> List of {{title}} </h2>
+    {% if users %}
+        <ul>
+            {% for user in users %}
+            <li>
+                {{user.first_name | upper}} &nbsp; {{user.last_name}}
+                
+                <!-- <a href = "/employee/{{user.id}}/details/"> Details </a>
+                <a href = "/employee/{{user.id}}/edit/"> Edit </a>
+                <a href = "/employee/{{user.id}}/delete/"> Delete </a> -->
+                 
+                 <a href=" {% url 'employee_details' user.id %}"> {{"Details" | upper }} </a>
+                 <a href=" {% url 'employee_edit' user.id %}"> Edit </a>
+                 <a href=" {% url 'employee_delete' user.id %}"> Delete </a>
+            </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>There is no question available. </p>
+    {% endif %}
+
+{%comment%} 
+Here I transfer the information from index.html in poll
+to this index.html in employee, to maintain the variables.
+ I imported poll_exras.py
+{%endcomment%}
+
+    {% recent_polls as questions %}
+<h2>Recent Polls </h2>
+    {% if questions %}
+        <ul>
+            {% for question in questions %}
+                <li>
+                    <!-- <a href = "/polls/{{question.id}}/details/"> -->
+                        <a href = "{% url 'poll_details' question.id  %}">
+
+                         {{question.title}}
+                    </a>
+                </li>
+                
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>There is no question available</p>
+    {% endif %}
+
+{% endblock content %}

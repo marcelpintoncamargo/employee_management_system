@@ -1,0 +1,23 @@
+{% load static %}
+{% include 'base_template_02.html' %}
+
+{% block head %}
+    <title>Edit Poll</title>
+    <!-- Table Style -->
+    <link rel="stylesheet" type="text/css" href="{% static 'styles/table_style_polls_add.css' %}">
+{% endblock head%}
+
+{% block content %}
+<br>
+    <form method = "POST">
+        {% csrf_token %}
+        <table class = "table table-bordered table-light">
+            {{poll_form.as_table}}
+            {% for form in choice_forms %}
+                {{form.as_table}}
+            {% endfor %}
+        </table>
+        <br>
+        <button type="submit" class = "btn btn-warning float-right">Update Poll</button>
+    </form>
+{% endblock content %}

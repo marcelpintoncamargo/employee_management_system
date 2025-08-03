@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Bree+Serif&display=swap');
+
+h2{
+text-align: center;
+font-size: 18px;
+text-transform: uppercase;
+letter-spacing: 1px;
+color: white;
+padding: 30px 0;
+}
+.employee_title{
+display: flex;
+width: 100%;
+justify-content: center;
+align-items: center;
+}
+/* Table Styles */
+.table-wrapper{
+display: flex;
+width: 100%;
+background: transparent;
+justify-content: center;
+align-items: center;
+box-shadow: 0px 35px 50px rgba( 0, 0, 0, 0.2 );
+}
+.fl-table {
+border-radius: 5px;
+font-size: 12px;
+border: none;
+border-collapse: collapse;
+width: 80%;
+max-width: 100%;
+white-space: nowrap;
+background-color: white;
+}
+.fl-table td, .fl-table th {
+text-align: center;
+padding: 8px;
+width: 50%;
+font-family: 'Bree Serif', serif;
+font-size: 15px;
+}
+.fl-table td {
+border-right: 1px solid #f8f8f8;
+}
+
+a{
+color: black;
+text-decoration: underline blue;
+text-decoration-thickness: 2px;
+}
+
+input[id="txt-input"] {
+width: 100%;
+font-family: 'Bree Serif', serif;
+font-size: 15px;
+}
+.fl-table thead th, .question{
+color: #ffffff;
+background: #ff73a7;
+}
+.fl-table thead th:nth-child(odd), .choices {
+color: #ffffff;
+background: #56e8d7;
+}
+
+.group_submit, .choice_group{
+display: flex;
+width: 100%;
+justify-content: center;
+align-items: center;
+margin-top: 20px;
+}
+
+input[type="submit"]{
+background-color: #ff73a7 ;
+width: 150px;
+height: 50px;
+transition: all 0.2s linear;
+font-family: 'Bree Serif', serif;
+font-size: 15px;
+}
+button[id="add_choices"]{
+background-image: linear-gradient(-196deg, #56e8d7 50%, #ff73a7 50%);
+width: 150px;
+height: 50px;
+margin-right: 10px;
+transition: all 0.2s linear;
+font-family: 'Bree Serif', serif;
+font-size: 15px;
+}
+button[id="remove_choices"]{
+background-image: linear-gradient(-196deg, #56e8d7 50%, #ff73a7 50%);
+width: 150px;
+height: 50px;
+margin-left: 10px;
+transition: all 0.2s linear;
+font-family: 'Bree Serif', serif;
+font-size: 15px;
+}
+
+/* buttons hover Animation */
+button[id="remove_choices"]:hover, button[id="add_choices"]:hover, input[type="submit"]:hover {
+animation: ani9 0.4s ease-in-out infinite alternate;
+}
+@keyframes ani9 {
+0% {
+    transform: translateY(3px);
+}
+100% {
+    transform: translateY(5px);
+}
+}
+
+/* Responsive */
+/* All this happens when media change screen !!!*/
+@media (max-width: 767px) {
+.fl-table {
+display: block;
+width: 100%;
+}
+.table-wrapper:before{
+content: "Scroll horizontally >";
+display: block;
+text-align: right;
+color: white;
+padding: 0 0 10px;
+}
+.fl-table thead, .fl-table tbody, .fl-table thead th {
+display: block;
+}
+.fl-table thead th:last-child{
+border-bottom: none;
+}
+.fl-table thead {
+float: left;
+}
+.fl-table tbody {
+width: auto;
+position: relative;
+overflow-x: auto;
+}
+.fl-table td, .fl-table th {
+padding: 20px .625em .625em .625em;
+height: 60px;
+vertical-align: middle;
+box-sizing: border-box;
+overflow-x: hidden;
+overflow-y: auto;
+width: 120px;
+font-size: 13px;
+text-overflow: ellipsis;
+}
+.fl-table thead th {
+text-align: left;
+border-bottom: 1px solid #f7f7f9;
+}
+.fl-table tbody tr {
+display: table-cell;
+}
+.fl-table tbody tr:nth-child(odd) {
+background: none;
+}
+.fl-table tr:nth-child(even) {
+background: transparent;
+}
+.fl-table tr td:nth-child(odd) {
+background: #F8F8F8;
+border-right: 1px solid #E6E4E4;
+}
+.fl-table tr td:nth-child(even) {
+border-right: 1px solid #E6E4E4;
+}
+.fl-table tbody td {
+display: block;
+text-align: center;
+}
+}

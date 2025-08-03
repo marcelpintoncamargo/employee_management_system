@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{#    <title>Base Template</title>#}
+    <!-- Icon -->
+    <link rel="icon" href="{% static '../media/paw_color02_inverse.jpg' %}" >
+    <!-- font awesome icons-->
+
+    <!--font awesome icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/eliyantosarage/font-awesome-pro@main/fontawesome-pro-6.5.1-web/css/all.min.css" >
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <!-- Jquery Javascript library  -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <!-- Base template style css -->
+    <link rel="stylesheet" type="text/css" href="{% static 'styles/base_template_02.css' %}">
+    <!-- Base template style css -->
+    <link rel="stylesheet" type="text/css" href="{% static 'styles/scroll_bar.css' %}">
+    {% block head %}
+    {% endblock head%}
+</head>
+<body>
+
+<div class="container">
+<div class="header_horizontal">
+    <div class="icon_header">
+        <label class="icon_label">Home</label>
+        <!-- <a href = "{% url 'success_name' user.id %}"> -->
+        <a href = "http://127.0.0.1:8000/{{user.id}}/success/">
+            <i class="fa fa-home" id = "icon_home" aria-hidden="true"></i>
+        </a>
+    </div>
+    <div class="icon_header">
+        <label class="icon_label">Profile</label>
+        <!-- <a href = "{% url 'employee_list_name' %}"> -->
+        <a href = "http://127.0.0.1:8000/employee/">
+        <i class="fa fa-file" id = "icon_document" aria-hidden="true"></i>
+        </a>
+    </div>
+    <div class="icon_header">
+        <label class="icon_label">Add User </label>
+        <!-- <a href = "{% url 'employee_add_name' %}"> -->
+        <a href = "http://127.0.0.1:8000/employee/employee_form_add_path/">
+            <i class="fa fa-user" id = "icon_sign_out" aria-hidden="true"></i>
+        </a>
+    </div>
+    <div class="icon_header">
+        <label class="icon_label">Add User </label>
+        <!-- <a href = "{% url 'employee_add_name' %}"> -->
+        <a href = "http://127.0.0.1:8000/employee/employee_form_tweaks_add_path/">
+            <i class="fa fa-user" id = "icon_sign_out" aria-hidden="true"></i>
+        </a>
+    </div>
+    <div class="icon_header">
+        <label class="icon_label">Add User</label>
+        <!-- <a href = "{% url 'employee_model_add_name' %}"> -->
+        <a href = "http://127.0.0.1:8000/employee/employee_model_add_path/">
+            <i class="fa fa-user" id = "icon_sign_out" aria-hidden="true"></i>
+        </a>
+    </div>
+    <div class="icon_header">
+        <label class="icon_label">Add Profile</label>
+        <!-- <a href = "{% url 'profile_model_add_name' %}"> -->
+            <a href = "http://127.0.0.1:8000/employee/profile_model_add_path/">
+            <i class="fa fa-user" id = "icon_sign_out" aria-hidden="true"></i>
+        </a>
+    </div>
+    <div class="icon_header">
+        <label class="icon_label">Log out</label>
+        <!-- <a href = "{% url 'user_logout_name' %}"> -->
+        <a href = "http://127.0.0.1:8000/logout/">
+            <i class="fa fa-sign-out" id = "icon_sign_out" aria-hidden="true"></i>
+        </a>
+    </div>
+    <div class="icon_header">
+        <label class="icon_label">Profile</label>
+        <a href =  "{% url 'my_profile_name' %}">
+            <i class="fa fa-user" id = "icon_sign_out" aria-hidden="true"></i>
+        </a>
+    </div>
+    <div class="icon_header">
+        <label class="icon_label">Poll List</label>
+        <a href =  "{% url 'polls_list_name' %}">
+            <i class="fa fa-solid fa-database" id = "icon_sign_out" aria-hidden="true"></i>
+        </a>
+    </div>
+    <div class="icon_header">
+        <label class="icon_label">Add Poll</label>
+        <a href =  "{% url 'polls_add_name' %}">
+            <i class="fa fa-solid fa-cloud-arrow-up" id = "icon_sign_out" aria-hidden="true"></i>
+        </a>
+    </div>
+
+    
+</div>
+</div>
+<div class="top" >
+    <i class="fa-solid fa-angles-down"  onclick="toggle_container()" id = "icon_toolbar_down" aria-hidden="true"></i>
+    <i class="fa-solid fa-angles-up"  onclick="toggle_container()" id = "icon_toolbar_up" aria-hidden="true"></i>
+</div>
+<div class="logged_user">
+    <label class="label_logged">User  {{user.username}} is logged in successfully </label>
+</div>
+
+
+{% block content %}
+{% endblock content %}
+
+</body>
+
+<script src="{% static 'styles/base_template_02.js' %}"></script>
+
+{% block scripts %}
+{% endblock scripts %}
+</html>

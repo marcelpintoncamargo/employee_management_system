@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+    {% load static %}
+    {% include 'base_template_02.html' %}
+
+<head>
+    <!-- Table Style -->
+    <link rel="stylesheet" type="text/css" href="{% static 'styles/table_style.css' %}">
+</head>
+
+<form method="POST">
+    {% csrf_token %}
+    <div class="table-wrapper">
+    <table class="fl-table">
+        {{user_form.as_table}} {%comment%} Make it in rows format {%endcomment%}
+    </table>
+    </div>
+    <br>
+    <button type="submit"> Add Employee </button>
+</form>
